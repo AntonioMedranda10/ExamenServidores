@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "adopcion-collection-1",
+    "name": "Adopcion - API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Mascota",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Luna\",\n  \"tipo\": \"perro\",\n  \"edad\": 3,\n  \"sexo\": \"F\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/mascotas",
+          "host": ["{{baseUrl}}"],
+          "path": ["mascotas"]
+        }
+      }
+    },
+    {
+      "name": "Listar Mascotas",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/mascotas", "host": ["{{baseUrl}}"], "path": ["mascotas"] } }
+    },
+    {
+      "name": "Obtener Mascota",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/mascotas/:id", "host": ["{{baseUrl}}"], "path": ["mascotas", ":id"] } }
+    },
+    {
+      "name": "Actualizar Mascota",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"descripcion\": \"Actualizado desde Postman\" }" },
+        "url": { "raw": "{{baseUrl}}/mascotas/:id", "host": ["{{baseUrl}}"], "path": ["mascotas", ":id"] }
+      }
+    },
+    {
+      "name": "Eliminar Mascota",
+      "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/mascotas/:id", "host": ["{{baseUrl}}"], "path": ["mascotas", ":id"] } }
+    },
+    {
+      "name": "Crear Adoptante",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"nombres\": \"Juan\", \"apellidos\": \"Perez\", \"email\": \"juan@example.com\", \"haTenidoMascotasAntes\": true }" },
+        "url": { "raw": "{{baseUrl}}/adoptantes", "host": ["{{baseUrl}}"], "path": ["adoptantes"] }
+      }
+    },
+    {
+      "name": "Obtener Adoptante",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/adoptantes/:id", "host": ["{{baseUrl}}"], "path": ["adoptantes", ":id"] } }
+    },
+    {
+      "name": "Actualizar Adoptante",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"telefono\": \"0991234567\" }" },
+        "url": { "raw": "{{baseUrl}}/adoptantes/:id", "host": ["{{baseUrl}}"], "path": ["adoptantes", ":id"] }
+      }
+    },
+    {
+      "name": "Eliminar Adoptante",
+      "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/adoptantes/:id", "host": ["{{baseUrl}}"], "path": ["adoptantes", ":id"] } }
+    },
+    {
+      "name": "Crear Solicitud",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"mascotaId\": \"<ID_MASCOTA>\", \"adoptanteId\": \"<ID_ADOPTANTE>\", \"notas\": \"Vivo en casa con patio\" }" },
+        "url": { "raw": "{{baseUrl}}/solicitudes", "host": ["{{baseUrl}}"], "path": ["solicitudes"] }
+      }
+    },
+    {
+      "name": "Listar Solicitudes",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/solicitudes", "host": ["{{baseUrl}}"], "path": ["solicitudes"] } }
+    },
+    {
+      "name": "Obtener Solicitud",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/solicitudes/:id", "host": ["{{baseUrl}}"], "path": ["solicitudes", ":id"] } }
+    },
+    {
+      "name": "Cambiar Estado Solicitud",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": '"aprobada"' },
+        "url": { "raw": "{{baseUrl}}/solicitudes/:id/estado", "host": ["{{baseUrl}}"], "path": ["solicitudes", ":id", "estado"] }
+      }
+    },
+    {
+      "name": "Eliminar Solicitud",
+      "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/solicitudes/:id", "host": ["{{baseUrl}}"], "path": ["solicitudes", ":id"] } }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ]
+}
